@@ -2,15 +2,30 @@
 
 A personal, local-first D&D 2024 character manager designed for GitHub Pages.
 
-## Publish on GitHub Pages
+## Upload this project to GitHub
 
-1. Create a GitHub repository and upload the complete contents of this folder (including `.github/`, `scripts/`, and `data/`).
-2. In GitHub, open **Actions** → **Build SRD data** → **Run workflow**. This fetches the SRD 5.2 reference records and commits them as static JSON files under `data/`.
-3. The first full dataset build takes approximately 18–25 minutes because the public API is rate-limited. Let the workflow finish successfully.
-4. Open repository **Settings → Pages** and publish from the `main` branch, root folder.
-5. Open the published URL. Character Vault loads the static JSON data from the repository. Add it to your phone's home screen if desired.
+The ZIP is laid out so its contents belong directly in the repository root. Keep the hidden `.github` directory; it contains the **Build SRD data** workflow.
 
-The workflow can be run manually after changes to the upstream data. It needs repository Actions write permission (the workflow uses `GITHUB_TOKEN` to commit generated files).
+1. On GitHub, create an empty repository named `character-vault-2024`. Do not add a README, license, or `.gitignore`.
+2. Install and open GitHub Desktop, sign in, and choose **File → Clone repository**. Clone `character-vault-2024` to your computer.
+3. Extract this ZIP. Copy all of its contents, including the hidden `.github` directory, into the cloned `character-vault-2024` folder. `index.html` and `.github` must be directly inside that folder.
+4. In GitHub Desktop, review the changed files, enter a summary such as `Add Character Vault`, click **Commit to main**, then click **Push origin**.
+5. On GitHub, open **Actions**. The **Build SRD data** workflow should appear. Open it and choose **Run workflow**. Wait for it to finish; its first complete data fetch can take around 18–25 minutes.
+6. Open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
+
+Expected repository-root entries include:
+
+```text
+.github/workflows/build-srd-data.yml
+index.html
+manifest.webmanifest
+scripts/build_srd.py
+sw.js
+README.md
+data/README.md
+```
+
+If **Build SRD data** is missing from Actions, check that the repository's Code view shows `.github/workflows/build-srd-data.yml` at exactly that path and that the file is on the default branch. Uploading through a browser file picker can omit hidden `.github` files; GitHub Desktop preserves them.
 
 ## Data architecture
 
