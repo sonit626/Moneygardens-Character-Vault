@@ -1,0 +1,9 @@
+{
+  "name": "Character Vault — D&D 2024",
+  "short_name": "Character Vault",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#171a21",
+  "theme_color": "#171a21",
+  "description": "Personal D&D 2024 character manager"
+}

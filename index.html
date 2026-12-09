@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171a21"><meta name="description" content="Local-first D&D 2024 character manager"><link rel="manifest" href="manifest.webmanifest"><title>Character Vault — D&D 2024</title>
+<style>
+:root{color-scheme:dark;--bg:#11141a;--panel:#1b2029;--panel2:#242b36;--line:#384252;--text:#f2eee5;--muted:#aab1bf;--gold:#d8ae68;--gold2:#f0d39a;--green:#91c5a1;--red:#d78c80}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#2b2c37 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:var(--panel2);color:var(--text)}button:hover{border-color:var(--gold);color:var(--gold2)}button.primary{background:var(--gold);border-color:var(--gold);color:#171717;font-weight:700}button.danger{color:var(--red)}input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#12161d;color:var(--text)}label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}.app{max-width:1440px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;gap:12px;align-items:center}.sigil{width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:22px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}.brand h1{font:600 23px Georgia;margin:0}.layout{display:grid;grid-template-columns:235px 1fr;gap:17px}.side,.panel{background:linear-gradient(145deg,#202630,#181d25);border:1px solid var(--line);border-radius:14px}.side{padding:13px;height:max-content;position:sticky;top:12px}.side h3{font:600 17px Georgia;margin:5px 0 12px}.nav{display:grid;gap:5px}.nav button{text-align:left;background:transparent;border-color:transparent}.nav button.active{background:#34313a;border-color:#65563f;color:var(--gold2)}.hint{font-size:12px;color:var(--muted);margin-top:15px}.content{min-width:0}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px;flex-wrap:wrap}.toolbar h2{font:600 25px Georgia;margin:0}.panel{padding:17px;margin-bottom:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.grid6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.field{min-width:0}.muted{color:var(--muted)}.small{font-size:12px}.section-title{font:600 19px Georgia;margin:0 0 11px;color:var(--gold2)}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:11px}.char-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:#171c24}.char-card h3{font:600 20px Georgia;margin:5px 0}.meta{color:var(--muted);font-size:13px;margin-bottom:12px}.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.stat{background:#11161d;border:1px solid var(--line);border-radius:9px;text-align:center;padding:8px 3px}.stat b{display:block;font:600 22px Georgia}.stat span{font-size:10px;color:var(--muted);letter-spacing:1px}.stat em{font-size:11px;color:var(--gold2);font-style:normal}.metric{background:#11161d;border:1px solid var(--line);border-radius:10px;padding:11px;text-align:center}.metric b{font:600 25px Georgia;display:block}.metric span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button.active{border-color:var(--gold);color:var(--gold2)}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{display:flex;justify-content:space-between;align-items:center;gap:10px}.list{display:grid;gap:7px}.listitem{display:flex;justify-content:space-between;align-items:center;padding:9px;background:#141922;border:1px solid var(--line);border-radius:8px;gap:10px}.pill{font-size:11px;color:var(--gold2);border:1px solid #6b593e;padding:2px 7px;border-radius:20px;white-space:nowrap}.empty{padding:32px;text-align:center;color:var(--muted)}.notice{border-left:3px solid var(--gold);padding:9px 12px;background:#29251f;color:#d9c9ad;font-size:13px;border-radius:0 8px 8px 0}.hidden{display:none!important}.actions{display:flex;gap:7px;flex-wrap:wrap}.divider{height:1px;background:var(--line);margin:13px 0}.checkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.check{display:flex;align-items:center;gap:7px;padding:7px;background:#141922;border-radius:7px;font-size:13px}.check input{width:auto}.two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:13px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#eee3cb;color:#171717;padding:9px 16px;border-radius:9px;display:none;box-shadow:0 5px 30px #0008;z-index:5}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}.table th{color:var(--gold2)}.tag{font-size:11px;background:#303846;border-radius:5px;padding:2px 6px}.searchrow{display:flex;gap:8px}.searchrow input{flex:1}.footer{color:var(--muted);font-size:11px;text-align:center;margin:20px 0}.sheet-title{font:600 29px Georgia;margin:0}.subhead{color:var(--gold2)}@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static}.nav{grid-template-columns:repeat(3,1fr)}.nav button{text-align:center;padding:8px 4px;font-size:12px}.two-col{grid-template-columns:1fr}}@media(max-width:560px){.app{padding:10px}.grid6{grid-template-columns:repeat(3,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.checkgrid{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start}.brand h1{font-size:19px}.toolbar h2{font-size:22px}}@media print{body{background:white;color:#111}.app{padding:0}.top,.side,.toolbar,.tabs,.no-print,button{display:none!important}.layout{display:block}.panel,.char-card,.metric,.stat,.listitem{background:white;color:#111;border-color:#aaa;break-inside:avoid}.muted,.stat span,.metric span{color:#444}.section-title,.sheet-title{color:#111}.panel{margin-bottom:7px;padding:9px}.page{display:none!important}#sheet.page{display:block!important}}
+
+.wizard-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.wizard-nav button{flex:1;min-width:120px}.wizard-nav button.active{background:var(--accent,#8b6bd6);color:#fff;border-color:transparent}.wizard-controls{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid var(--line,#333)}.wizard-controls #wizardProgress{flex:1;text-align:center}.wizard-step>.divider{margin:18px 0}.wizard-step .section-title{margin-top:8px}
+</style></head>
+<body><div class="app">
+<header class="top"><div class="brand"><div class="sigil">✦</div><div><div class="eyebrow">Dungeons & Dragons · Revised 2024</div><h1>Character Vault</h1></div></div><div class="actions no-print"><button id="backup">Backup</button><button id="restore">Restore</button><input id="restoreFile" type="file" accept=".json,application/json" class="hidden"><button id="importData">Import content pack</button><input id="dataFile" type="file" accept=".json,application/json" class="hidden"></div></header>
+<div class="layout"><aside class="side"><h3>Adventurer's Ledger</h3><div class="nav"><button data-page="dashboard" class="active">⌂ Dashboard</button><button data-page="builder">＋ Character builder</button><button data-page="sheet">▤ Character sheet</button><button data-page="campaigns">⚑ Campaigns</button><button data-page="catalogue">⌕ Content library</button><button data-page="settings">⚙ Settings & data</button></div><div class="hint">Local-first vault. Your records stay in this browser. Use Backup regularly and keep a copy elsewhere.</div></aside>
+<main class="content">
+<section id="dashboard" class="page"><div class="toolbar"><h2>Characters</h2><button class="primary" onclick="newChar()">＋ New character</button></div><div id="cards" class="cards"></div><div class="panel"><h3 class="section-title">Vault overview</h3><div class="grid3"><div class="metric"><b id="nChars">0</b><span>Characters</span></div><div class="metric"><b id="nCamps">0</b><span>Campaigns</span></div><div class="metric"><b id="nContent">0</b><span>Imported content records</span></div></div></div></section>
+<section id="builder" class="page hidden"><div class="toolbar"><h2 id="builderHeading">Create character</h2><span class="pill">2024 rules</span></div><div class="panel"><div class="grid">
+<div class="field"><label>Name</label><input id="fName" placeholder="Character name"></div><div class="field"><label>Campaign</label><select id="fCampaign"><option value="">No campaign</option></select></div>
+<div class="field"><label>Species</label><select id="fSpecies"></select></div><div class="field"><label>Class</label><select id="fClass"></select></div>
+<div class="field"><label>Subclass</label><select id="fSubclass"><option value="">Select subclass…</option></select></div><div class="field"><label>Background</label><select id="fBackground"></select></div>
+<div class="field"><label>Alignment</label><select id="fAlignment"><option>Unaligned</option><option>Lawful Good</option><option>Neutral Good</option><option>Chaotic Good</option><option>Lawful Neutral</option><option>True Neutral</option><option>Chaotic Neutral</option><option>Lawful Evil</option><option>Neutral Evil</option><option>Chaotic Evil</option></select></div>
+<div class="field"><label>Level</label><select id="fLevel"></select></div>
+</div><div class="divider"></div><h3 class="section-title">Ability scores</h3><div class="row"><label class="small">Generation method</label><select id="scoreMethod" style="width:auto"><option value="manual">Manual</option><option value="standard">Standard array</option><option value="pointbuy">Point buy (27 points)</option></select><button id="applyScores">Apply method</button></div><div class="grid6" id="abilityFields"></div>
+<div class="panel" style="margin-top:12px"><h4 class="section-title">Background ability score increases</h4>
+<p class="muted small" id="backgroundAbilityHint">Choose either +2 to one ability and +1 to another, or +1 to three different abilities. These bonuses are added to your base scores.</p>
+<div class="grid3">
+<div class="field"><label>Increase method</label><select id="fBgAsiMode"><option value="two-one">+2 / +1</option><option value="three-one">+1 / +1 / +1</option></select></div>
+<div class="field"><label>Ability 1</label><select id="fBgAsi1"></select></div>
+<div class="field"><label>Ability 2</label><select id="fBgAsi2"></select></div>
+<div class="field" id="bgAsiThirdWrap"><label>Ability 3</label><select id="fBgAsi3"></select></div>
+</div><p class="muted small" id="bgAsiSummary"></p></div>
+<div class="panel" style="margin-top:12px"><h4 class="section-title">Background & species grants</h4><div id="originGrantPreview" class="muted small">Select a background and species to preview automatic features and origin feat.</div></div>
+<p class="muted small" id="pointStatus"></p><div class="divider"></div><h3 class="section-title">Proficiencies</h3><div class="grid"><div><label>Saving throw proficiencies</label><div id="saveChecks" class="checkgrid"></div></div><div><label>Skill proficiencies</label><div id="skillChecks" class="checkgrid"></div><p id="trainingHint" class="muted small"></p></div></div><div class="divider"></div><h3 class="section-title">Combat & progression</h3><div class="grid"><div class="field"><label>Armor</label><select id="fArmor"><option value="none">Unarmored</option><option value="padded">Padded (11 + DEX)</option><option value="leather">Leather (11 + DEX)</option><option value="studded">Studded leather (12 + DEX)</option><option value="hide">Hide (12 + DEX, max +2)</option><option value="chainshirt">Chain shirt (13 + DEX, max +2)</option><option value="scale">Scale mail (14 + DEX, max +2)</option><option value="breastplate">Breastplate (14 + DEX, max +2)</option><option value="halfplate">Half plate (15 + DEX, max +2)</option><option value="ringmail">Ring mail (14)</option><option value="chainmail">Chain mail (16)</option><option value="splint">Splint (17)</option><option value="plate">Plate (18)</option></select></div><div class="field"><label>Shield</label><select id="fShield"><option value="0">No shield</option><option value="2">Shield (+2 AC)</option></select></div><div class="field"><label>Spellcasting ability</label><select id="fSpellAbility"><option value="">Auto / none</option><option>INT</option><option>WIS</option><option>CHA</option></select></div><div class="field"><label>Primary weapon</label><select id="fWeapon"><option>Longsword</option><option>Greataxe</option><option>Greatsword</option><option>Rapier</option><option>Shortsword</option><option>Longbow</option><option>Shortbow</option><option>Quarterstaff</option><option>Warhammer</option><option>Handaxe</option><option>Dagger</option><option>Light Crossbow</option><option>Unarmed Strike</option></select></div></div><div class="grid3"><div class="field"><label>Maximum HP (average HP)</label><input id="fHp" type="number" min="1" value="10" readonly></div><div class="field"><label>Calculated Armor Class</label><input id="fAc" type="number" min="1" value="10" readonly></div><div class="field"><label>Speed (ft)</label><input id="fSpeed" type="number" min="0" value="30"></div><div class="field"><label>Current HP</label><input id="fCurrentHp" type="number" min="0" value="10"></div><div class="field"><label>Temporary HP</label><input id="fTempHp" type="number" min="0" value="0"></div><div class="field"><label>XP</label><input id="fXp" type="number" min="0" value="0"></div></div><div class="divider"></div><div class="grid"><div class="field"><label>Feats (one per line)</label><textarea id="fFeats" rows="3" placeholder="Alert&#10;Magic Initiate"></textarea></div><div class="field"><label>Features & traits (one per line)</label><textarea id="fFeatures" rows="3" placeholder="Class features, species traits..."></textarea></div><div class="field"><label>Backstory / notes</label><textarea id="fNotes" rows="3"></textarea></div><div class="field"><label>Personality, ideals, bonds & flaws</label><textarea id="fPersonality" rows="3"></textarea></div></div><div class="actions" style="margin-top:14px"><button class="primary" id="saveChar">Save character</button><button onclick="go('dashboard')">Cancel</button></div></div></section>
+<section id="sheet" class="page hidden"><div class="toolbar"><h2>Character sheet</h2><div class="actions no-print"><button id="editChar">Edit</button><button id="printChar">Print / PDF</button></div></div><div id="sheetBody"><div class="empty">Choose a character on the dashboard.</div></div></section>
+<section id="campaigns" class="page hidden"><div class="toolbar"><h2>Campaigns</h2><button class="primary" onclick="addCampaign()">＋ New campaign</button></div><div id="campaignBody"></div></section>
+<section id="catalogue" class="page hidden"><div class="toolbar"><h2>Content library</h2><span class="pill">Search imported records</span></div><div class="panel"><div class="searchrow"><input id="catalogSearch" placeholder="Search spells, feats, items, species, classes..."><select id="catalogType" style="max-width:170px"><option value="all">All categories</option><option>spell</option><option>feat</option><option>item</option><option>class</option><option>subclass</option><option>species</option><option>background</option><option>monster</option></select></div><div id="catalogResults" class="list" style="margin-top:12px"></div></div><div class="notice">The library accepts JSON content packs. Records are searchable and can be attached to a character. A compatible pack should use an array named <code>records</code> with objects containing <code>type</code>, <code>name</code>, and optional <code>description</code> and <code>source</code>.</div></section>
+<section id="settings" class="page hidden"><div class="toolbar"><h2>Settings & data</h2></div><div class="panel"><h3 class="section-title">Rules engine status</h3><div class="notice">Core derived calculations are active. Rules that require a choice or source-specific progression are shown as manual review rather than silently guessed. Import your own legally obtained content data pack to expand the searchable library.</div><div class="divider"></div><div class="list" id="statusList"></div></div><div class="panel"><h3 class="section-title">Content pack import</h3><p class="muted">Import a JSON file with <code>{"records":[{"type":"spell","name":"...","description":"...","source":"..."}]}</code>. Existing content is merged by type and name.</p><button onclick="document.getElementById('dataFile').click()">Choose JSON content pack</button></div><div class="panel"><h3 class="section-title">Backup & restore</h3><p class="muted">Backup includes characters, campaigns, custom content and settings. It is not synced between devices automatically.</p><div class="actions"><button onclick="backup()">Download backup</button><button onclick="document.getElementById('restoreFile').click()">Restore backup</button><button class="danger" onclick="wipe()">Delete all local data</button></div></div><div class="panel"><h3 class="section-title">Official 2024 SRD data</h3>
+<p class="muted">The SRD 5.2 reference data is loaded from the <code>data/</code> folder in this GitHub repository. It is not copied into browser storage. Characters and campaigns remain local to this device.</p>
+<div class="notice" id="srdStatus">Checking repository data…</div>
+<div class="spread small muted" style="margin-top:8px"><span id="srdVersion">Dataset: not checked</span><span id="srdCount">0 records</span></div>
+</div>
+<div class="panel"><h3 class="section-title">Attribution</h3><p class="small muted">This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.</p></div></section>
+</main></div><div class="footer">Character Vault · Personal local tool · D&D 2024 ruleset</div></div><div id="toast" class="toast"></div>
+<script>
+const STORE='cvault2024_v3',ABIL=['STR','DEX','CON','INT','WIS','CHA'],SKILLS={Acrobatics:'DEX','Animal Handling':'WIS',Arcana:'INT',Athletics:'STR',Deception:'CHA',History:'INT',Insight:'WIS',Intimidation:'CHA',Investigation:'INT',Medicine:'WIS',Nature:'INT',Perception:'WIS',Performance:'CHA',Persuasion:'CHA',Religion:'INT','Sleight of Hand':'DEX',Stealth:'DEX',Survival:'WIS'},CLASSES=['Artificer','Barbarian','Bard','Cleric','Druid','Fighter','Monk','Paladin','Ranger','Rogue','Sorcerer','Warlock','Wizard'],SPECIES=['Aasimar','Dragonborn','Dwarf','Elf','Gnome','Goliath','Halfling','Human','Orc','Tiefling'],BACKGROUNDS=['Acolyte','Artisan','Charlatan','Criminal','Entertainer','Farmer','Guard','Guide','Hermit','Merchant','Noble','Sage','Sailor','Scribe','Soldier','Wayfarer'],XP=[0,300,900,2700,6500,14000,23000,34000,48000,64000,85000,100000,120000,140000,165000,195000,225000,265000,305000,355000];
+let db=load(),active=null,editing=null,activeTab='overview';
+function load(){try{return JSON.parse(localStorage.getItem(STORE))||{characters:[],campaigns:[],records:[],settings:{}}}catch{return {characters:[],campaigns:[],records:[],settings:{}}}}
+function save(){localStorage.setItem(STORE,JSON.stringify(db));dashboard()}
+function uid(){return 'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)}
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function mod(n){return Math.floor((Number(n)-10)/2)}function pb(l){return 2+Math.floor((l-1)/4)}function sign(n){return n>=0?'+'+n:String(n)}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2300)}
+function go(id){document.querySelectorAll('.page').forEach(e=>e.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='dashboard')dashboard();if(id==='sheet')sheet();if(id==='campaigns')campaignView();if(id==='catalogue')catalogue();if(id==='settings')status()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function fillSelect(id,arr,first){let e=document.getElementById(id);e.innerHTML=(first?`<option value="">${first}</option>`:'')+arr.map(x=>`<option>${esc(x)}</option>`).join('')}
+function dashboard(){let a=db.characters;document.getElementById('nChars').textContent=a.length;document.getElementById('nCamps').textContent=db.campaigns.length;document.getElementById('nContent').textContent=db.records.length;let root=document.getElementById('cards');root.innerHTML=a.length?a.map(c=>`<article class="char-card"><div class="spread"><span class="pill">Level ${c.level}</span><span class="muted small">${esc(c.species)}</span></div><h3>${esc(c.name)}</h3><div class="meta">${esc(c.className)}${c.subclass?' · '+esc(c.subclass):''} · ${esc(c.background||'')}</div><div class="row small muted"><span>HP ${c.currentHp??c.hp}/${c.hp}</span><span>AC ${derivedAC(c)}</span><span>PB ${sign(pb(c.level))}</span></div><div class="divider"></div><div class="actions"><button onclick="openChar('${c.id}')">Open</button><button onclick="editChar('${c.id}')">Edit</button><button class="danger" onclick="deleteChar('${c.id}')">Delete</button></div></article>`).join(''):'<div class="panel empty">No characters yet.<br><br><button class="primary" onclick="newChar()">Create your first character</button></div>'}
+function checks(id,items,selected){document.getElementById(id).innerHTML=items.map(x=>`<label class="check"><input type="checkbox" value="${esc(x)}" ${selected.includes(x)?'checked':''} ${id==='saveChecks'?'disabled':''}> ${esc(x)}</label>`).join('')}
+function checked(id){return [...document.querySelectorAll('#'+id+' input:checked')].map(x=>x.value)}
+function abilityFields(vals){document.getElementById('abilityFields').innerHTML=ABIL.map(a=>`<div class="field"><label>${a}</label><input id="ab${a}" type="number" min="3" max="30" value="${vals?.[a]??10}" oninput="scoreInfo();refreshBuilderAC();refreshBuilderHP()"></div>`).join('');scoreInfo()}
+function scoreInfo(){let vals=ABIL.map(a=>Number(document.getElementById('ab'+a)?.value||10)),sum=vals.reduce((n,x)=>n+x,0),costs={8:0,9:1,10:2,11:3,12:4,13:5,14:7,15:9},cost=vals.reduce((n,x)=>n+(costs[x]??99),0),method=document.getElementById('scoreMethod')?.value,e=document.getElementById('pointStatus');if(e)e.textContent=method==='pointbuy'?`Point-buy: ${cost<=27?cost:'Invalid'} / 27 points · each base score must be 8–15`:`Total ability score: ${sum} · Background ability increases are applied separately when supported by the selected background data.`}
+// Static SRD data is served from this repository; it is never written to localStorage.
+let SRD_RECORDS=[],SRD_MANIFEST=null;
+const SRD_FILES=['classes','species','backgrounds','feats','spells','items','monsters'];
+function allRecords(){return [...SRD_RECORDS,...db.records]}
+function recordByTypeName(type,name){return allRecords().find(r=>r.type===type&&String(r.name).toLowerCase()===String(name).toLowerCase())}
+async function loadRepositoryData(){
+ const statusEl=document.getElementById('srdStatus');
+ try{
+  const mr=await fetch('./data/manifest.json',{cache:'no-cache'});
+  if(!mr.ok)throw new Error('data/manifest.json is missing. Run the GitHub workflow “Build SRD data”.');
+  SRD_MANIFEST=await mr.json(); const merged=[];
+  for(const file of SRD_FILES){
+   const r=await fetch(`./data/${file}.json`); if(!r.ok)throw new Error(`Missing data/${file}.json`);
+   const payload=await r.json(); merged.push(...(Array.isArray(payload)?payload:(payload.records||[])));
+  }
+  SRD_RECORDS=merged;
+  const names=(type)=>SRD_RECORDS.filter(x=>x.type===type).map(x=>x.name).sort((a,b)=>a.localeCompare(b));
+  fillSelect('fSpecies',names('species'));fillSelect('fBackground',names('background'));
+  const classes=names('class'); if(classes.length)fillSelect('fClass',classes);
+  refreshBackgroundGrants();
+  statusEl.textContent=merged.length?`Repository dataset loaded: ${merged.length} SRD records. Class and spell data are available to the character manager.`:'Repository data files are present but empty. Run GitHub Actions → Build SRD data to populate them.';
+  document.getElementById('srdVersion').textContent=`Dataset: ${SRD_MANIFEST.version||'SRD 5.2'}`;
+  document.getElementById('srdCount').textContent=`${merged.length} records`; if(document.getElementById('settings').classList.contains('hidden')===false)status();
+ }catch(err){
+  statusEl.textContent=`SRD dataset not found: ${err.message} The app still works with its built-in starter lists.`;
+  document.getElementById('srdVersion').textContent='Dataset: unavailable';
+ }
+}
+function classRecord(c){return recordByTypeName('class',c.className)}
+function subclassNames(className){
+ const rec=recordByTypeName('class',className),out=new Set();
+ function walk(node,key=''){
+  if(!node||typeof node!=='object')return;
+  if(Array.isArray(node)){node.forEach(v=>walk(v,key));return;}
+  for(const [k,v] of Object.entries(node)){
+   if(/subclass/i.test(k)&&Array.isArray(v))v.forEach(x=>{const n=typeof x==='string'?x:(x?.name||x?.title);if(n)out.add(String(n))});
+   if(v&&typeof v==='object')walk(v,k);
+  }
+ }
+ walk(rec?.raw||{});return [...out].sort((a,b)=>a.localeCompare(b));
+}
+function refreshSubclassHints(){const input=document.getElementById('fSubclass');if(!input)return;const previous=input.value;const names=subclassNames(document.getElementById('fClass').value);input.innerHTML='<option value="">Select subclass…</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');if(names.includes(previous))input.value=previous}
+document.getElementById('fClass').addEventListener('change',()=>{refreshSubclassHints();const a=defaultSpellAbility(document.getElementById('fClass').value);document.getElementById('fSpellAbility').value=a;refreshTrainingChoices(document.getElementById('fClass').value,document.getElementById('fBackground').value);refreshEquipmentChoices(document.getElementById('fClass').value);refreshBuilderHP();refreshBuilderAC();});document.getElementById('fBackground').addEventListener('change',()=>{refreshTrainingChoices(document.getElementById('fClass').value,document.getElementById('fBackground').value);refreshBackgroundGrants()});document.getElementById('fSpecies').addEventListener('change',refreshBackgroundGrants);document.getElementById('fArmor').addEventListener('change',refreshBuilderAC);document.getElementById('fShield').addEventListener('change',refreshBuilderAC);document.getElementById('scoreMethod').addEventListener('change',scoreInfo);document.getElementById('fLevel').addEventListener('change',refreshBuilderHP);
+function extractLevelFeatures(record,level){
+ const found=[],seen=new Set();
+ function walk(node,path='',inheritedLevel=null){
+  if(!node||typeof node!=='object')return;
+  if(Array.isArray(node)){node.forEach(v=>walk(v,path,inheritedLevel));return;}
+  const explicit=node.level??node.characterLevel??node.classLevel??node.level_required??node.levelRequired;
+  const currentLevel=explicit!==undefined?Number(explicit):inheritedLevel;
+  if(currentLevel===level){
+   [node.name,node.feature,node.title,node.label].forEach(v=>{if(typeof v==='string'&&v.trim()&&!seen.has(v.trim())){seen.add(v.trim());found.push(v.trim())}});
+  }
+  Object.entries(node).forEach(([k,v])=>{
+   const keyLevel=/^\d+$/.test(k)&&/level|progression|feature/i.test(path)?Number(k):currentLevel;
+   walk(v,path+'.'+k,keyLevel);
+  });
+ }
+ walk(record?.raw||record?.properties||{});
+ return found;
+}
+function extractLevelChoices(record,level){
+ // Read only the selected character's class record. Never mix options from other classes.
+ const found=[],seen=new Set();
+ const nameOf=x=>typeof x==='string'?x:(x&&typeof x==='object'?(x.name||x.title||x.label||x.option||x.value):'');
+ function walk(node,path='',inheritedLevel=null){
+  if(!node||typeof node!=='object')return;
+  if(Array.isArray(node)){node.forEach((v,i)=>walk(v,path+'['+i+']',inheritedLevel));return;}
+  const explicit=node.level??node.characterLevel??node.classLevel??node.level_required??node.levelRequired;
+  const currentLevel=explicit!==undefined?Number(explicit):inheritedLevel;
+  const choiceKeys=Object.entries(node).filter(([k,v])=>/choice|options|choose|select|pick/i.test(k)&&Array.isArray(v));
+  if(currentLevel===level&&choiceKeys.length){
+   for(const [key,arr] of choiceKeys){
+    const options=[...new Set(arr.map(nameOf).filter(Boolean).map(String))];
+    if(options.length>1){
+     const label=node.name||node.title||node.feature||node.label||key;
+     const id=path+'|'+key+'|'+String(label);
+     if(!seen.has(id)){seen.add(id);found.push({id,label:String(label),options});}
+    }
+   }
+  }
+  for(const [k,v] of Object.entries(node)){
+   const next=/^\d+$/.test(k)&&/level|progression|feature/i.test(path)?Number(k):currentLevel;
+   walk(v,path+'.'+k,next);
+  }
+ }
+ walk(record?.raw||record?.properties||{});
+ return found;
+}
+function levelUpSummary(c,target){
+ const r=classRecord(c),subtree=c.subclass?findNamedSubtree(r?.raw||{},c.subclass):null;const features=[...new Set([...extractLevelFeatures(r,target),...extractLevelFeatures({raw:subtree},target)])],choices=[...extractLevelChoices(r,target),...extractLevelChoices({raw:subtree},target)];
+ const die=hitDieFor(c),con=mod(c.abilities.CON||10);
+ const gain=Math.max(1,Math.floor(die/2)+1+con);
+ return {features,choices,gain,die};
+}
+function collectLevelChoices(c,choices,level=c.level+1){
+ const selected=[];
+ for(const choice of choices){
+  const lines=choice.options.map((x,i)=>`${i+1}. ${x}`).join('\n');
+  const answer=prompt(`${c.className} — ${choice.label}\nChoose one of these ${c.className}-specific options:\n${lines}\n\nEnter the exact option name:`,'');
+  if(answer===null)return null;
+  const match=choice.options.find(x=>x.toLowerCase()===answer.trim().toLowerCase());
+  if(!match){alert('Please enter one of the listed options exactly. The level-up was cancelled.');return null;}
+  selected.push({level,className:c.className,choice:choice.label,option:match});
+ }
+ return selected;
+}
+
+// 2024 background ability-score choices and origin feats. These are restricted to the selected background.
+const BACKGROUND_RULES={
+ Acolyte:{abilities:['INT','WIS','CHA'],feat:'Magic Initiate (Cleric)'},
+ Artisan:{abilities:['STR','DEX','INT'],feat:'Crafter'},
+ Charlatan:{abilities:['DEX','CON','CHA'],feat:'Skilled'},
+ Criminal:{abilities:['DEX','CON','INT'],feat:'Alert'},
+ Entertainer:{abilities:['STR','DEX','CHA'],feat:'Musician'},
+ Farmer:{abilities:['STR','CON','WIS'],feat:'Tough'},
+ Guard:{abilities:['STR','INT','WIS'],feat:'Alert'},
+ Guide:{abilities:['DEX','CON','WIS'],feat:'Magic Initiate (Druid)'},
+ Hermit:{abilities:['CON','WIS','CHA'],feat:'Healer'},
+ Merchant:{abilities:['CON','INT','CHA'],feat:'Lucky'},
+ Noble:{abilities:['STR','INT','CHA'],feat:'Skilled'},
+ Sage:{abilities:['CON','INT','WIS'],feat:'Magic Initiate (Wizard)'},
+ Sailor:{abilities:['STR','DEX','WIS'],feat:'Tavern Brawler'},
+ Scribe:{abilities:['DEX','INT','WIS'],feat:'Skilled'},
+ Soldier:{abilities:['STR','DEX','CON'],feat:'Savage Attacker'},
+ Wayfarer:{abilities:['DEX','WIS','CHA'],feat:'Lucky'}
+};
+function abilityNamesIn(node){
+ const out=new Set(),valid=new Set(ABIL);
+ function walk(n,key=''){
+  if(!n||typeof n!=='object')return;
+  if(Array.isArray(n)){n.forEach(v=>walk(v,key));return}
+  for(const [k,v] of Object.entries(n)){
+   if(/ability|score|increase|bonus/i.test(k)){
+    const vals=Array.isArray(v)?v:[v];
+    vals.forEach(x=>{
+     const raw=typeof x==='string'?x:(x?.ability||x?.abilityScore||x?.name||x?.value||'');
+     const m=String(raw).toUpperCase().match(/\b(STR|DEX|CON|INT|WIS|CHA)\b/);
+     if(m)out.add(m[1]);
+    });
+   }
+   walk(v,k);
+  }
+ }
+ walk(node);return [...out];
+}
+function backgroundAllowedAbilities(name){
+ const fallback=BACKGROUND_RULES[name]?.abilities||[];
+ const raw=recordByTypeName('background',name)?.raw||{};
+ const parsed=abilityNamesIn(raw);
+ return parsed.length>=3?parsed:fallback;
+}
+function renderBackgroundASI(selected={}){
+ const bg=document.getElementById('fBackground')?.value||'',allowed=backgroundAllowedAbilities(bg);
+ const ids=['fBgAsi1','fBgAsi2','fBgAsi3'];
+ ids.forEach((id,i)=>{
+  const el=document.getElementById(id);if(!el)return;
+  const prev=selected[id]||el.value;
+  el.innerHTML=allowed.map(a=>`<option value="${a}">${a}</option>`).join('');
+  el.value=allowed.includes(prev)?prev:(allowed[i]||allowed[0]||'STR');
+  el.disabled=!allowed.length;
+ });
+ const hint=document.getElementById('backgroundAbilityHint');
+ if(hint)hint.textContent=allowed.length?`Your ${bg} background allows increases to ${allowed.join(', ')}. Choose +2/+1 or +1/+1/+1; each ability can only be selected once.`:`No ability-score options found for ${bg}. Check the imported background data.`;
+ const feat=BACKGROUND_RULES[bg]?.feat||extractOriginFeat(recordByTypeName('background',bg)?.raw||{});
+ const preview=document.getElementById('originGrantPreview');
+ if(preview)preview.textContent=`Background feat: ${feat||'Not identified in source data'} · Species traits: ${collectRecordTraits('species',document.getElementById('fSpecies')?.value||'').join(', ')||'No traits identified in source data'}`;
+ updateBgAsiSummary();
+}
+function updateBgAsiSummary(){
+ const mode=document.getElementById('fBgAsiMode')?.value||'two-one';
+ const a=document.getElementById('fBgAsi1')?.value,b=document.getElementById('fBgAsi2')?.value,c=document.getElementById('fBgAsi3')?.value;
+ const wrap=document.getElementById('bgAsiThirdWrap');if(wrap)wrap.classList.toggle('hidden',mode!=='three-one');
+ const summary=document.getElementById('bgAsiSummary');
+ if(summary)summary.textContent=mode==='two-one'?`+2 ${a||'—'} and +1 ${b||'—'}`:`+1 ${a||'—'}, +1 ${b||'—'} and +1 ${c||'—'}`;
+}
+function selectedBackgroundBonuses(){
+ const mode=document.getElementById('fBgAsiMode')?.value||'two-one';
+ const a=document.getElementById('fBgAsi1')?.value,b=document.getElementById('fBgAsi2')?.value,c=document.getElementById('fBgAsi3')?.value;
+ const out={STR:0,DEX:0,CON:0,INT:0,WIS:0,CHA:0};
+ if(!a||!b||a===b)return out;
+ if(mode==='three-one'){if(!c||c===a||c===b)return out;out[a]++;out[b]++;out[c]++}
+ else {out[a]+=2;out[b]++}
+ return out;
+}
+function extractOriginFeat(raw){
+ let found='';
+ function walk(n,key=''){
+  if(!n||typeof n!=='object'||found)return;
+  if(Array.isArray(n)){n.forEach(x=>walk(x,key));return}
+  for(const [k,v] of Object.entries(n)){
+   if(/origin.?feat|feat/i.test(k)){
+    const x=typeof v==='string'?v:(v?.name||v?.title||v?.feat||'');
+    if(x){found=String(x);return}
+   }
+   walk(v,k);
+  }
+ }
+ walk(raw);return found;
+}
+function collectRecordTraits(type,name){
+ const raw=recordByTypeName(type,name)?.raw||{},out=[],seen=new Set();
+ const valid=(x)=>typeof x==='string'&&x.trim()&&x.length<120;
+ function walk(n,isRoot=false){
+  if(!n||typeof n!=='object')return;
+  if(Array.isArray(n)){n.forEach(x=>walk(x,false));return}
+  const title=n.name||n.title||n.feature||n.trait;
+  const desc=n.description||n.desc||n.entries||n.text||n.benefit;
+  if(!isRoot&&valid(title)&&desc){const t=String(title).trim();if(!seen.has(t)){seen.add(t);out.push(t)}}
+  for(const [k,v] of Object.entries(n))if(!['source','publisher','book','slug','name','title'].includes(k))walk(v,false);
+ }
+ walk(raw,true);return out;
+}
+function extractBackgroundProficiencies(name){
+ const raw=recordByTypeName('background',name)?.raw||{},out={skills:backgroundFixedSkills(name),tools:[],languages:[]};
+ const validTools=/artisan|thieves|herbalism|navigator|musical|gaming|poisoner|disguise|forgery|vehicles|smith|tinker|weaver|leatherworker|mason|carpenter|cook|cartographer|jeweler|potter|painter|glassblower|brewer|alchemist/i;
+ function walk(n,key=''){
+  if(!n||typeof n!=='object')return;
+  if(Array.isArray(n)){n.forEach(x=>{const v=typeof x==='string'?x:(x?.name||x?.value||x?.label);if(v){if(/tool/i.test(key)&&validTools.test(String(v)))out.tools.push(String(v));if(/language/i.test(key))out.languages.push(String(v))}walk(x,key)});return}
+  for(const [k,v] of Object.entries(n))walk(v,k);
+ }
+ walk(raw);out.tools=[...new Set(out.tools)];out.languages=[...new Set(out.languages)];return out;
+}
+function extractSpeciesDetails(name){
+ const raw=recordByTypeName('species',name)?.raw||{},out={traits:collectRecordTraits('species',name),speed:null,size:null,languages:[]};
+ function walk(n,key=''){
+  if(!n||typeof n!=='object')return;
+  if(Array.isArray(n)){n.forEach(x=>walk(x,key));return}
+  for(const [k,v] of Object.entries(n)){
+   if(/speed|walk.?speed/i.test(k)){const m=String(typeof v==='object'?JSON.stringify(v):v).match(/\d+/);if(m)out.speed=Number(m[0])}
+   if(/^size$/i.test(k)&&typeof v==='string')out.size=v;
+   if(/language/i.test(k)){(Array.isArray(v)?v:[v]).forEach(x=>{const z=typeof x==='string'?x:(x?.name||x?.value);if(z)out.languages.push(String(z))})}
+   walk(v,k);
+  }
+ }
+ walk(raw);out.languages=[...new Set(out.languages)];return out;
+}
+function refreshBackgroundGrants(){
+ renderBackgroundASI();
+}
+document.getElementById('fBgAsiMode')?.addEventListener('change',updateBgAsiSummary);
+['fBgAsi1','fBgAsi2','fBgAsi3'].forEach(id=>document.getElementById(id)?.addEventListener('change',updateBgAsiSummary));
+
+const CLASS_RULES={
+ Barbarian:{saves:['STR','CON'],skills:['Animal Handling','Athletics','Intimidation','Nature','Perception','Survival'],count:2},
+ Bard:{saves:['DEX','CHA'],skills:Object.keys(SKILLS),count:3},
+ Cleric:{saves:['WIS','CHA'],skills:['History','Insight','Medicine','Persuasion','Religion'],count:2},
+ Druid:{saves:['INT','WIS'],skills:['Arcana','Animal Handling','Insight','Medicine','Nature','Perception','Religion','Survival'],count:2},
+ Fighter:{saves:['STR','CON'],skills:['Acrobatics','Animal Handling','Athletics','History','Insight','Intimidation','Perception','Survival'],count:2},
+ Monk:{saves:['STR','DEX'],skills:['Acrobatics','Athletics','History','Insight','Religion','Stealth'],count:2},
+ Paladin:{saves:['WIS','CHA'],skills:['Athletics','Insight','Intimidation','Medicine','Persuasion','Religion'],count:2},
+ Ranger:{saves:['STR','DEX'],skills:['Animal Handling','Athletics','Insight','Investigation','Nature','Perception','Stealth','Survival'],count:3},
+ Rogue:{saves:['DEX','INT'],skills:['Acrobatics','Athletics','Deception','Insight','Intimidation','Investigation','Perception','Persuasion','Sleight of Hand','Stealth'],count:4},
+ Sorcerer:{saves:['CON','CHA'],skills:['Arcana','Deception','Insight','Intimidation','Persuasion','Religion'],count:2},
+ Warlock:{saves:['WIS','CHA'],skills:['Arcana','Deception','History','Intimidation','Investigation','Nature','Religion'],count:2},
+ Wizard:{saves:['INT','WIS'],skills:['Arcana','History','Insight','Investigation','Medicine','Religion'],count:2},
+ Artificer:{saves:['CON','INT'],skills:['Arcana','History','Investigation','Medicine','Nature','Perception','Sleight of Hand'],count:2}
+};
+function classRule(className){return CLASS_RULES[className]||{saves:[],skills:Object.keys(SKILLS),count:null}}
+function backgroundFixedSkills(background){const raw=recordByTypeName('background',background)?.raw||{},found=[];function walk(n,key=''){if(!n||typeof n!=='object')return;if(Array.isArray(n)){if(/skill/i.test(key))n.forEach(x=>{const v=typeof x==='string'?x:(x?.name||x?.value||x?.label);if(v&&Object.keys(SKILLS).some(k=>k.toLowerCase()===String(v).toLowerCase()))found.push(Object.keys(SKILLS).find(k=>k.toLowerCase()===String(v).toLowerCase()))});n.forEach(x=>walk(x,key));return}for(const [k,v] of Object.entries(n))walk(v,k)}walk(raw);return [...new Set(found)]}
+function refreshTrainingChoices(className,background=''){const rule=classRule(className);const fixed=backgroundFixedSkills(background);checks('saveChecks',ABIL,rule.saves);checks('skillChecks',[...new Set([...rule.skills,...fixed])],fixed);const note=document.getElementById('trainingHint');if(note)note.textContent=`${className}: choose ${rule.count??'the appropriate number of'} class skill proficiencies${fixed.length?`; background grants ${fixed.join(', ')}`:''}. Saving throws are set from the class.`}
+function refreshBuilderAC(){const e=document.getElementById('fAc'),a=document.getElementById('abDEX'),armor=document.getElementById('fArmor'),shield=document.getElementById('fShield');if(!e||!a||!armor||!shield)return;e.value=derivedAC({abilities:{DEX:Number(a.value)||10},armor:armor.value,shield:Number(shield.value)||0})}
+function refreshBuilderHP(){const e=document.getElementById('fHp'),cl=document.getElementById('fClass'),con=document.getElementById('abCON'),lev=document.getElementById('fLevel');if(!e||!cl||!con||!lev)return;const die=hitDieFallback(cl.value),bonus=selectedBackgroundBonuses(),cm=mod((Number(con.value)||10)+(bonus.CON||0)),lv=Number(lev.value)||1;e.value=Math.max(1,die+cm)+Math.max(0,lv-1)*Math.max(1,Math.floor(die/2)+1+cm);if(editing===null){const hp=document.getElementById('fCurrentHp');if(hp)hp.value=e.value}}
+const ARMOR_RULES={Barbarian:{light:true,medium:true,heavy:false,shield:true},Bard:{light:true,medium:false,heavy:false,shield:true},Cleric:{light:true,medium:true,heavy:false,shield:true},Druid:{light:true,medium:true,heavy:false,shield:true},Fighter:{light:true,medium:true,heavy:true,shield:true},Monk:{light:false,medium:false,heavy:false,shield:false},Paladin:{light:true,medium:true,heavy:true,shield:true},Ranger:{light:true,medium:true,heavy:false,shield:true},Rogue:{light:true,medium:false,heavy:false,shield:false},Sorcerer:{light:false,medium:false,heavy:false,shield:false},Warlock:{light:true,medium:false,heavy:false,shield:false},Wizard:{light:false,medium:false,heavy:false,shield:false},Artificer:{light:true,medium:true,heavy:false,shield:true}};
+const ARMOR_GROUP={none:'none',padded:'light',leather:'light',studded:'light',hide:'medium',chainshirt:'medium',scale:'medium',breastplate:'medium',halfplate:'medium',ringmail:'heavy',chainmail:'heavy',splint:'heavy',plate:'heavy'};
+function refreshEquipmentChoices(className,preferredWeapon=''){const rule=ARMOR_RULES[className]||{light:false,medium:false,heavy:false,shield:false};const armor=document.getElementById('fArmor'),shield=document.getElementById('fShield'),weapon=document.getElementById('fWeapon');if(armor){const previous=armor.value;[...armor.options].forEach(o=>{const group=ARMOR_GROUP[o.value];o.hidden=group!=='none'&&!rule[group]});if(previous!=='none'&&!rule[ARMOR_GROUP[previous]])armor.value='none'}if(shield){shield.disabled=!rule.shield;if(!rule.shield)shield.value='0'}if(weapon){const previous=preferredWeapon||weapon.value;const allowed=Object.entries(WEAPONS).filter(([name,w])=>w.kind==='unarmed'||(w.kind==='simple'&&SIMPLE_WEAPON_CLASSES.includes(className))||(w.kind==='martial'&&MARTIAL_WEAPON_CLASSES.includes(className))||(SPECIAL_WEAPON_CLASSES[className]||[]).includes(name)).map(([name])=>name);weapon.innerHTML=allowed.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');weapon.value=allowed.includes(previous)?previous:(allowed.includes('Longsword')?'Longsword':allowed.includes('Quarterstaff')?'Quarterstaff':allowed[0]||'Unarmed Strike')}}
+const WEAPONS={
+ 'Club':{damage:'1d4 bludgeoning',ability:'STR',kind:'simple'},'Dagger':{damage:'1d4 piercing',ability:'FINESSE',kind:'simple'},'Greatclub':{damage:'1d8 bludgeoning',ability:'STR',kind:'simple'},'Handaxe':{damage:'1d6 slashing',ability:'STR',kind:'simple'},'Javelin':{damage:'1d6 piercing',ability:'STR',kind:'simple'},'Light Hammer':{damage:'1d4 bludgeoning',ability:'STR',kind:'simple'},'Mace':{damage:'1d6 bludgeoning',ability:'STR',kind:'simple'},'Quarterstaff':{damage:'1d6 bludgeoning',ability:'STR',kind:'simple'},'Sickle':{damage:'1d4 slashing',ability:'STR',kind:'simple'},'Spear':{damage:'1d6 piercing',ability:'STR',kind:'simple'},'Light Crossbow':{damage:'1d8 piercing',ability:'DEX',kind:'simple',ranged:true},'Dart':{damage:'1d4 piercing',ability:'FINESSE',kind:'simple',ranged:true},'Shortbow':{damage:'1d6 piercing',ability:'DEX',kind:'simple',ranged:true},'Sling':{damage:'1d4 bludgeoning',ability:'DEX',kind:'simple',ranged:true},
+ 'Battleaxe':{damage:'1d8 slashing',ability:'STR',kind:'martial'},'Flail':{damage:'1d8 bludgeoning',ability:'STR',kind:'martial'},'Glaive':{damage:'1d10 slashing',ability:'STR',kind:'martial'},'Greataxe':{damage:'1d12 slashing',ability:'STR',kind:'martial'},'Greatsword':{damage:'2d6 slashing',ability:'STR',kind:'martial'},'Halberd':{damage:'1d10 slashing',ability:'STR',kind:'martial'},'Lance':{damage:'1d10 piercing',ability:'STR',kind:'martial'},'Longsword':{damage:'1d8 slashing',ability:'STR',kind:'martial'},'Maul':{damage:'2d6 bludgeoning',ability:'STR',kind:'martial'},'Morningstar':{damage:'1d8 piercing',ability:'STR',kind:'martial'},'Pike':{damage:'1d10 piercing',ability:'STR',kind:'martial'},'Rapier':{damage:'1d8 piercing',ability:'FINESSE',kind:'martial'},'Scimitar':{damage:'1d6 slashing',ability:'FINESSE',kind:'martial'},'Shortsword':{damage:'1d6 piercing',ability:'FINESSE',kind:'martial'},'Trident':{damage:'1d8 piercing',ability:'STR',kind:'martial'},'War Pick':{damage:'1d8 piercing',ability:'STR',kind:'martial'},'Warhammer':{damage:'1d8 bludgeoning',ability:'STR',kind:'martial'},'Whip':{damage:'1d4 slashing',ability:'FINESSE',kind:'martial'},'Blowgun':{damage:'1 piercing',ability:'DEX',kind:'martial',ranged:true},'Hand Crossbow':{damage:'1d6 piercing',ability:'DEX',kind:'martial',ranged:true},'Heavy Crossbow':{damage:'1d10 piercing',ability:'DEX',kind:'martial',ranged:true},'Longbow':{damage:'1d8 piercing',ability:'DEX',kind:'martial',ranged:true},'Unarmed Strike':{damage:'1 + STR bludgeoning',ability:'STR',kind:'unarmed'}
+};
+const SIMPLE_WEAPON_CLASSES=['Barbarian','Bard','Cleric','Druid','Fighter','Monk','Paladin','Ranger','Rogue','Sorcerer','Warlock','Wizard','Artificer'];
+const MARTIAL_WEAPON_CLASSES=['Barbarian','Fighter','Paladin','Ranger'];
+const SPECIAL_WEAPON_CLASSES={Bard:['Hand Crossbow','Longsword','Rapier','Shortsword'],Monk:['Shortsword'],Rogue:['Hand Crossbow','Longsword','Rapier','Shortsword']};
+function weaponStats(c){const w=WEAPONS[c.weapon||'Longsword']||WEAPONS.Longsword;const str=mod(c.abilities?.STR??10),dex=mod(c.abilities?.DEX??10);const ability=w.ability==='FINESSE'?(dex>str?'DEX':'STR'):w.ability;const bonus=mod(c.abilities?.[ability]??10);const proficient=w.kind==='unarmed'||(w.kind==='simple'&&SIMPLE_WEAPON_CLASSES.includes(c.className))||(w.kind==='martial'&&MARTIAL_WEAPON_CLASSES.includes(c.className))||(SPECIAL_WEAPON_CLASSES[c.className]||[]).includes(c.weapon);return {name:c.weapon||'Longsword',ability,attack:sign(bonus+(proficient?pb(c.level):0)),damage:`${w.damage}${w.kind==='unarmed'?'':` ${sign(bonus)}`}`,proficient}}
+function defaultSpellAbility(className){const map={Artificer:'INT',Bard:'CHA',Cleric:'WIS',Druid:'WIS',Paladin:'CHA',Ranger:'WIS',Sorcerer:'CHA',Warlock:'CHA',Wizard:'INT'};return map[className]||''}
+function armorBase(c){const dex=mod(c.abilities?.DEX??10),armor=c.armor||'none';const fixed={ringmail:14,chainmail:16,splint:17,plate:18};if(fixed[armor])return fixed[armor];const bases={none:10,padded:11,leather:11,studded:12,hide:12,chainshirt:13,scale:14,breastplate:14,halfplate:15};const cap=['hide','chainshirt','scale','breastplate','halfplate'].includes(armor)?2:99;return (bases[armor]??10)+Math.min(dex,cap)}
+function derivedAC(c){return armorBase(c)+Number(c.shield||0)}
+function derivedPassive(c){const prof=(c.skills||[]).includes('Perception')?pb(c.level):0;const expertise=(c.expertise||[]).includes('Perception')?pb(c.level):0;return 10+mod(c.abilities?.WIS??10)+prof+expertise+(Number(c.passiveBonus)||0)}
+function derivedSpellDC(c){const a=c.spellAbility||defaultSpellAbility(c.className);return a?8+pb(c.level)+mod(c.abilities?.[a]??10):'—'}
+function derivedSpellAttack(c){const a=c.spellAbility||defaultSpellAbility(c.className);return a?sign(pb(c.level)+mod(c.abilities?.[a]??10)):'—'}
+function hitDieFallback(className){return ({Barbarian:12,Fighter:10,Paladin:10,Ranger:10,Bard:8,Cleric:8,Druid:8,Monk:8,Rogue:8,Warlock:8,Artificer:8,Sorcerer:6,Wizard:6})[className]||8}
+function hitDieFor(c){const raw=classRecord(c)?.raw||{},p=raw.properties||{};for(const v of [p.hitDie,p.hit_die,p.hitDice,p.hit_dice,raw.hitDie,raw.hit_die]){const n=Number(String(v??'').match(/\d+/)?.[0]);if(n>=4&&n<=12)return n}return hitDieFallback(c.className)}
+function classSkillChoices(className){const raw=classRecord({className})?.raw||{};const found=[];const valid=new Set(Object.keys(SKILLS).map(x=>x.toLowerCase()));function walk(n,key=''){if(!n||typeof n!=='object')return;if(Array.isArray(n)){if(/skill|proficien/i.test(key)){const vals=n.map(x=>typeof x==='string'?x:(x?.name||x?.value||x?.label)).filter(Boolean).map(String).filter(x=>valid.has(x.toLowerCase()));if(vals.length>1)found.push([...new Set(vals)])}n.forEach(x=>walk(x,key));return}for(const [k,v] of Object.entries(n))walk(v,k)}walk(raw);return found.sort((a,b)=>a.length-b.length)[0]||Object.keys(SKILLS)}
+function setupBuilderWizard(){const panel=document.querySelector('#builder .panel');if(!panel||panel.dataset.wizardReady)return;panel.dataset.wizardReady='1';const children=[...panel.children];const groups=[[0,1],[2,3,4,5,6],[7,8,9],[10,11,12,13,14,15]];const labels=['Identity','Abilities','Training','Equipment & details'];const nav=document.createElement('div');nav.className='wizard-nav';nav.id='wizardNav';panel.prepend(nav);let step=0;const pages=groups.map((idx,i)=>{const box=document.createElement('div');box.className='wizard-step';box.dataset.step=i;idx.forEach(j=>{if(children[j])box.append(children[j])});panel.append(box);return box});const footer=document.createElement('div');footer.className='actions wizard-controls';footer.innerHTML='<button id="wizardBack">Back</button><span class="muted small" id="wizardProgress"></span><button class="primary" id="wizardNext">Next</button>';panel.append(footer);function show(n){step=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,i)=>p.classList.toggle('hidden',i!==step));nav.innerHTML=labels.map((l,i)=>`<button type="button" class="${i===step?'active':''}" data-wstep="${i}">${i+1}. ${l}</button>`).join('');nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{const dest=Number(b.dataset.wstep);if(dest>step&&!validateWizard(step))return;show(dest)});document.getElementById('wizardBack').disabled=step===0;document.getElementById('wizardNext').textContent=step===pages.length-1?'Save character':'Continue';document.getElementById('wizardProgress').textContent=`Step ${step+1} of ${pages.length}`;document.getElementById('wizardNext').onclick=()=>{if(!validateWizard(step))return;if(step===pages.length-1)document.getElementById('saveChar').click();else show(step+1)};document.getElementById('wizardBack').onclick=()=>show(step-1)}function validateWizard(n){if(n===0&&!document.getElementById('fName').value.trim()){toast('Enter a character name first');document.getElementById('fName').focus();return false}if(n===1){const vals=ABIL.map(a=>Number(document.getElementById('ab'+a).value)),bad=vals.some(v=>!Number.isInteger(v)||v<3||v>20);if(bad){toast('Ability scores must be whole numbers between 3 and 20');return false}const method=document.getElementById('scoreMethod').value;if(method==='pointbuy'&&(vals.some(v=>v<8||v>15)||vals.reduce((n,v)=>n+(({8:0,9:1,10:2,11:3,12:4,13:5,14:7,15:9})[v]??99),0)!==27)){toast('Point-buy must use exactly 27 points, with base scores from 8 to 15.');return false}if(method==='standard'&&vals.slice().sort((a,b)=>b-a).join(',')!=='15,14,13,12,10,8'){toast('Standard array must use 15, 14, 13, 12, 10 and 8 exactly once.');return false}const ba=backgroundAllowedAbilities(document.getElementById('fBackground').value),mode=document.getElementById('fBgAsiMode').value,a=document.getElementById('fBgAsi1').value,b=document.getElementById('fBgAsi2').value,c=document.getElementById('fBgAsi3').value;if(ba.length&&(!ba.includes(a)||!ba.includes(b)||a===b||(mode==='three-one'&&(!ba.includes(c)||c===a||c===b)))){toast('Choose distinct ability scores allowed by your background.');return false}}if(n===2){const rule=classRule(document.getElementById('fClass').value),fixed=backgroundFixedSkills(document.getElementById('fBackground').value),picked=checked('skillChecks').filter(x=>!fixed.includes(x));if(rule.count!==null&&picked.length!==rule.count){toast(`Choose exactly ${rule.count} class skill proficiencies (background skills are already included).`);return false}}return true}show(0)}
+function findNamedSubtree(root,name){let result=null;const target=String(name||'').toLowerCase();function walk(n){if(!n||typeof n!=='object'||result)return;if(Array.isArray(n)){n.forEach(walk);return}const nm=String(n.name||n.title||n.subclass||'').toLowerCase();if(nm===target){result=n;return}Object.values(n).forEach(walk)}walk(root);return result}
+function newChar(){editing=null;document.getElementById('builderHeading').textContent='Create character';['fName','fSubclass','fFeats','fFeatures','fNotes','fPersonality'].forEach(id=>document.getElementById(id).value='');
+fillSelect('fSpecies',SRD_RECORDS.filter(x=>x.type==='species').map(x=>x.name).sort() .length?SRD_RECORDS.filter(x=>x.type==='species').map(x=>x.name).sort():SPECIES);fillSelect('fClass',SRD_RECORDS.filter(x=>x.type==='class').map(x=>x.name).sort().length?SRD_RECORDS.filter(x=>x.type==='class').map(x=>x.name).sort():CLASSES);fillSelect('fBackground',SRD_RECORDS.filter(x=>x.type==='background').map(x=>x.name).sort().length?SRD_RECORDS.filter(x=>x.type==='background').map(x=>x.name).sort():BACKGROUNDS);document.getElementById('fCampaign').innerHTML='<option value="">No campaign</option>'+db.campaigns.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');fillSelect('fLevel',Array.from({length:20},(_,i)=>String(i+1)));document.getElementById('fClass').value='Fighter';refreshSubclassHints();document.getElementById('fSpecies').value='Human';document.getElementById('fBackground').value='Soldier';document.getElementById('fLevel').value='1';['fHp','fCurrentHp'].forEach(x=>document.getElementById(x).value=11);document.getElementById('fAc').value=16;document.getElementById('fArmor').value='chainmail';document.getElementById('fShield').value='0';document.getElementById('fSpellAbility').value='';document.getElementById('fWeapon').value='Longsword';document.getElementById('fSpeed').value=30;document.getElementById('fTempHp').value=0;document.getElementById('fXp').value=0;document.getElementById('fAlignment').value='Unaligned';abilityFields({STR:15,DEX:14,CON:13,INT:10,WIS:12,CHA:8});refreshTrainingChoices('Fighter','Soldier');refreshEquipmentChoices('Fighter','Longsword');refreshBackgroundGrants();document.getElementById('fBgAsiMode').value='two-one';renderBackgroundASI();refreshBuilderAC();refreshBuilderHP();setupBuilderWizard();go('builder')}
+function editChar(id){let c=db.characters.find(x=>x.id===id);if(!c)return;newChar();editing=id;document.getElementById('builderHeading').textContent='Edit character';['fName','fSubclass','fHp','fAc','fSpeed','fCurrentHp','fTempHp','fXp','fFeats','fFeatures','fNotes','fPersonality'].forEach((id,i)=>{});document.getElementById('fName').value=c.name;document.getElementById('fSpecies').value=c.species;document.getElementById('fClass').value=c.className;document.getElementById('fSubclass').value=c.subclass||'';refreshSubclassHints();document.getElementById('fBackground').value=c.background;document.getElementById('fCampaign').value=c.campaignId||'';document.getElementById('fAlignment').value=c.alignment||'Unaligned';document.getElementById('fLevel').value=c.level;document.getElementById('fHp').value=c.hp;document.getElementById('fAc').value=c.ac;document.getElementById('fArmor').value=c.armor||'none';document.getElementById('fShield').value=String(c.shield||0);document.getElementById('fSpellAbility').value=c.spellAbility||defaultSpellAbility(c.className);document.getElementById('fWeapon').value=c.weapon||'Longsword';document.getElementById('fSpeed').value=c.speed;refreshEquipmentChoices(c.className,c.weapon||'');document.getElementById('fCurrentHp').value=c.currentHp??c.hp;document.getElementById('fTempHp').value=c.tempHp||0;document.getElementById('fXp').value=c.xp||0;document.getElementById('fFeats').value=(c.feats||[]).join('\n');document.getElementById('fFeatures').value=(c.features||[]).join('\n');document.getElementById('fNotes').value=c.notes||'';document.getElementById('fPersonality').value=c.personality||'';abilityFields(Object.fromEntries(ABIL.map(a=>[a,Math.max(3,(c.abilities?.[a]??10)-Number(c.abilityBonuses?.[a]||0))])));document.getElementById('fBgAsiMode').value=c.backgroundAbilityMode||'two-one';renderBackgroundASI(c.backgroundAbilitySelections||{});checks('saveChecks',ABIL,c.savingThrows||[]);const allowed=classRule(c.className).skills;checks('skillChecks',[...new Set([...allowed,...backgroundFixedSkills(c.background),...(c.skills||[])])],c.skills||[]);refreshBuilderAC();const tr=document.getElementById('trainingHint');if(tr)tr.textContent=`${c.className}: choose ${classRule(c.className).count??'the appropriate number of'} class skill proficiencies. Background proficiencies are included where recognized.`}
+document.getElementById('applyScores').onclick=()=>{let m=document.getElementById('scoreMethod').value,arr=m==='standard'?[15,14,13,12,10,8]:m==='pointbuy'?[15,14,13,12,10,8]:[15,14,13,10,12,8];ABIL.forEach((a,i)=>document.getElementById('ab'+a).value=arr[i]);scoreInfo();toast(m==='pointbuy'?'Starter allocation applied; adjust within point-buy limits.':'Scores applied')};
+document.getElementById('saveChar').onclick=()=>{let name=document.getElementById('fName').value.trim();if(!name){toast('Enter a character name');return}let old=db.characters.find(c=>c.id===editing),level=Number(document.getElementById('fLevel').value),c={...(old||{}),id:editing||uid(),name,species:document.getElementById('fSpecies').value,className:document.getElementById('fClass').value,subclass:document.getElementById('fSubclass').value.trim(),background:document.getElementById('fBackground').value,campaignId:document.getElementById('fCampaign').value,alignment:document.getElementById('fAlignment').value,level,abilities:Object.fromEntries(ABIL.map(a=>[a,Number(document.getElementById('ab'+a).value)||10])),savingThrows:checked('saveChecks'),skills:[...new Set([...checked('skillChecks'),...backgroundFixedSkills(document.getElementById('fBackground').value)])],expertise:old?.expertise||[],hp:Number(document.getElementById('fHp').value)||1,ac:Number(document.getElementById('fAc').value)||10,armor:document.getElementById('fArmor').value||'none',shield:Number(document.getElementById('fShield').value)||0,spellAbility:document.getElementById('fSpellAbility').value||defaultSpellAbility(document.getElementById('fClass').value),weapon:document.getElementById('fWeapon').value||'Longsword',speed:Number(document.getElementById('fSpeed').value)||30,currentHp:Number(document.getElementById('fCurrentHp').value)||0,tempHp:Number(document.getElementById('fTempHp').value)||0,xp:Number(document.getElementById('fXp').value)||0,feats:lines('fFeats'),features:lines('fFeatures'),notes:document.getElementById('fNotes').value,personality:document.getElementById('fPersonality').value,inventory:old?.inventory||[],spells:old?.spells||[],history:old?.history||[{level:1,date:new Date().toISOString(),note:'Character created'}],created:old?.created||new Date().toISOString(),backgroundAbilityMode:document.getElementById('fBgAsiMode').value,backgroundAbilitySelections:{fBgAsi1:document.getElementById('fBgAsi1').value,fBgAsi2:document.getElementById('fBgAsi2').value,fBgAsi3:document.getElementById('fBgAsi3').value}};const bgBonus=selectedBackgroundBonuses();c.abilityBonuses=bgBonus;c.abilities=Object.fromEntries(ABIL.map(a=>[a,(Number(document.getElementById('ab'+a).value)||10)+bgBonus[a]]));const bgFeat=BACKGROUND_RULES[c.background]?.feat||extractOriginFeat(recordByTypeName('background',c.background)?.raw||{});if(bgFeat&&!c.feats.includes(bgFeat))c.feats.push(bgFeat);const bgTraits=collectRecordTraits('background',c.background),speciesDetails=extractSpeciesDetails(c.species),bgProf=extractBackgroundProficiencies(c.background);c.features=[...new Set([...(c.features||[]),...bgTraits,...speciesDetails.traits])];c.toolProficiencies=[...new Set([...(old?.toolProficiencies||[]),...bgProf.tools])];c.languages=[...new Set([...(old?.languages||[]),...bgProf.languages,...speciesDetails.languages])];c.speciesDetails=speciesDetails;c.originGrants={backgroundFeat:bgFeat||null,backgroundTraits:bgTraits,speciesTraits:speciesDetails.traits,backgroundSkills:bgProf.skills,backgroundTools:bgProf.tools,backgroundLanguages:bgProf.languages};c.ac=derivedAC(c);if(!old){const die=hitDieFor(c),con=mod(c.abilities.CON);c.hp=Math.max(1,die+con)+Math.max(0,level-1)*Math.max(1,Math.floor(die/2)+1+con);c.currentHp=c.hp;c.progressionChoices=[];const unlocked=[];for(let lv=1;lv<=level;lv++){const info=levelUpSummary(c,lv);info.features.forEach(f=>{if(!unlocked.includes(f))unlocked.push(f)});if(lv>1&&info.choices.length){const picks=collectLevelChoices(c,info.choices,lv);if(picks===null)return;c.progressionChoices.push(...picks)}}c.features=[...new Set([...(c.features||[]),...unlocked])];}if(old&&old.level!==level)c.history.push({level,date:new Date().toISOString(),note:'Level changed in builder'});if(old)db.characters=db.characters.map(x=>x.id===editing?c:x);else db.characters.push(c);active=c.id;save();toast('Character saved');go('sheet')};
+function lines(id){return document.getElementById(id).value.split('\n').map(x=>x.trim()).filter(Boolean)}
+function openChar(id){active=id;go('sheet')}function current(){const c=db.characters.find(c=>c.id===active)||null;if(c){c.skills||=[];c.savingThrows||=[];c.expertise||=[];c.feats||=[];c.features||=[];c.spells||=[];c.inventory||=[];c.progressionChoices||=[];c.abilities||={STR:10,DEX:10,CON:10,INT:10,WIS:10,CHA:10}}return c}
+function deleteChar(id){if(!confirm('Permanently delete this character?'))return;db.characters=db.characters.filter(c=>c.id!==id);save()}
+function sheet(){let c=current(),root=document.getElementById('sheetBody');if(!c){root.innerHTML='<div class="empty">Choose a character from the dashboard.</div>';return}let p=pb(c.level),ability=ABIL.map(a=>`<div class="stat"><span>${a}</span><b>${c.abilities[a]}</b><em>${sign(mod(c.abilities[a]))}</em></div>`).join('');root.innerHTML=`<div class="panel"><div class="spread"><div><div class="eyebrow">${esc(campaignName(c.campaignId)||'Adventurer')}</div><h1 class="sheet-title">${esc(c.name)}</h1><div class="subhead">${esc(c.species)} · ${esc(c.className)} ${c.subclass?'— '+esc(c.subclass):''} · ${esc(c.background)}</div><div class="muted small">${esc(c.alignment)} · Level ${c.level} · Proficiency ${sign(p)}</div></div><span class="pill">2024</span></div><div class="divider"></div><div class="grid3"><div class="metric"><b>${c.currentHp??c.hp}/${c.hp}</b><span>Hit points</span></div><div class="metric"><b>${derivedAC(c)}</b><span>Armor class</span></div><div class="metric"><b>${sign(mod(c.abilities.DEX))}</b><span>Initiative</span></div><div class="metric"><b>${c.speed}</b><span>Speed (ft)</span></div><div class="metric"><b>${derivedPassive(c)}</b><span>Passive perception</span></div><div class="metric"><b>${c.tempHp||0}</b><span>Temp HP</span></div></div><div class="divider"></div><h3 class="section-title">Ability scores</h3><div class="stats">${ability}</div></div><div class="tabs no-print">${['overview','combat','features','spells','inventory','history'].map(t=>`<button class="${activeTab===t?'active':''}" onclick="activeTab='${t}';sheet()">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div><div id="sheetTab">${sheetTab(c,p)}</div>`}
+function sheetTab(c,p){if(activeTab==='combat')return `<div class="two-col"><div class="panel"><h3 class="section-title">Saving throws</h3>${ABIL.map(a=>`<div class="listitem"><span>${a}</span><b>${sign(mod(c.abilities[a])+((c.savingThrows||[]).includes(a)?p:0))}</b></div>`).join('')}</div><div class="panel"><h3 class="section-title">Skills</h3>${Object.entries(SKILLS).map(([s,a])=>`<div class="listitem"><span>${s} <span class="muted small">${a}</span></span><b>${sign(mod(c.abilities[a])+((c.skills||[]).includes(s)?p:0)+((c.expertise||[]).includes(s)?p:0))}</b></div>`).join('')}</div></div><div class="panel"><h3 class="section-title">Derived combat statistics</h3><div class="grid3"><div class="metric"><b>${derivedAC(c)}</b><span>Calculated AC</span></div><div class="metric"><b>${sign(mod(c.abilities.DEX))}</b><span>Initiative</span></div><div class="metric"><b>${pb(c.level)}</b><span>Proficiency bonus</span></div><div class="metric"><b>${derivedSpellDC(c)}</b><span>Spell save DC</span></div><div class="metric"><b>${derivedSpellAttack(c)}</b><span>Spell attack</span></div><div class="metric"><b>${derivedPassive(c)}</b><span>Passive Perception</span></div><div class="metric"><b>${weaponStats(c).attack}</b><span>${esc(weaponStats(c).name)} attack</span></div><div class="metric"><b>${esc(weaponStats(c).damage)}</b><span>Weapon damage</span></div></div><p class="muted small">AC is calculated from the selected armor and shield. Spell statistics use the selected spellcasting ability; class-specific exceptions and conditional bonuses still need review.</p></div>`;
+if(activeTab==='features')return `<div class="two-col"><div class="panel"><h3 class="section-title">Feats</h3>${listHtml(c.feats)}</div><div class="panel"><h3 class="section-title">Features & traits</h3>${listHtml(c.features)}</div></div><div class="panel"><h3 class="section-title">${esc(c.className)} level-up choices</h3>${(c.progressionChoices||[]).length?`<div class="list">${c.progressionChoices.map(x=>`<div class="listitem"><span>Level ${x.level} · ${esc(x.choice)}</span><b>${esc(x.option)}</b></div>`).join('')}</div>`:'<p class="muted small">No class choices recorded yet.</p>'}</div><div class="panel"><h3 class="section-title">Species & background grants</h3><div class="list">${(c.originGrants?.backgroundTraits||[]).concat(c.originGrants?.speciesTraits||[]).map(x=>`<div class="listitem"><span>${esc(x)}</span><span class="pill">Origin trait</span></div>`).join('')||'<span class="muted small">No structured origin traits found in the loaded source records.</span>'}${c.originGrants?.backgroundFeat?`<div class="listitem"><span>${esc(c.originGrants.backgroundFeat)}</span><span class="pill">Origin feat</span></div>`:''}</div><p class="muted small">Tool proficiencies: ${esc((c.toolProficiencies||[]).join(', ')||'—')} · Languages: ${esc((c.languages||[]).join(', ')||'—')}</p></div><div class="panel"><h3 class="section-title">Personality & story</h3><p>${esc(c.personality||'—')}</p><div class="divider"></div><p>${esc(c.notes||'No notes.')}</p></div>`;
+if(activeTab==='spells')return `<div class="panel"><div class="spread"><h3 class="section-title">Spellbook</h3><button onclick="addSpell()">＋ Add spell</button></div>${(c.spells||[]).length?`<div class="list">${c.spells.map((s,i)=>`<div class="listitem"><span><b>${esc(s.name)}</b><div class="muted small">${esc(s.level||'Level not set')} · ${esc(s.notes||'')}</div></span><button onclick="removeSpell(${i})">Remove</button></div>`).join('')}</div>`:'<div class="empty">No spells added. Add spells from your imported content or enter them manually.</div>'}</div>`;
+if(activeTab==='inventory')return `<div class="panel"><div class="spread"><h3 class="section-title">Inventory & currency</h3><button onclick="addInventory()">＋ Add item</button></div><div class="list">${(c.inventory||[]).map((x,i)=>`<div class="listitem"><span>${esc(x.name)} <span class="muted small">${esc(x.notes||'')}</span></span><button onclick="removeInventory(${i})">Remove</button></div>`).join('')||'<span class="muted">No inventory items yet.</span>'}</div></div>`;
+if(activeTab==='history')return `<div class="panel"><h3 class="section-title">Level history</h3><div class="list">${(c.history||[]).slice().reverse().map(h=>`<div class="listitem"><b>Level ${h.level}</b><span class="muted small">${new Date(h.date).toLocaleDateString()} · ${esc(h.note)}</span></div>`).join('')}</div><div class="divider"></div><button class="primary" onclick="advanceLevel()">Level up</button> <button onclick="levelDown()">Revert level</button></div>`;
+return `<div class="two-col"><div class="panel"><h3 class="section-title">Proficiencies</h3><p><b>Saving throws:</b> ${esc((c.savingThrows||[]).join(', ')||'None selected')}</p><p><b>Skills:</b> ${esc((c.skills||[]).join(', ')||'None selected')}</p></div><div class="panel"><h3 class="section-title">Character details</h3><p><b>Experience:</b> ${c.xp||0}</p><p><b>Feats:</b> ${esc((c.feats||[]).join(', ')||'None listed')}</p><p><b>Campaign:</b> ${esc(campaignName(c.campaignId)||'Unassigned')}</p></div></div>`}
+function listHtml(a){return a?.length?'<div class="list">'+a.map(x=>`<div class="listitem">${esc(x)}</div>`).join('')+'</div>':'<p class="muted">None added.</p>'}
+function addSpell(){let c=current();if(!c)return;let n=prompt('Spell name');if(!n)return;let l=prompt('Spell level (Cantrip or 1–9)','Cantrip');c.spells.push({name:n,level:l||'Unspecified',notes:''});save();sheet()}
+function removeSpell(i){let c=current();c.spells.splice(i,1);save();sheet()}
+function addInventory(){let c=current();if(!c)return;let n=prompt('Item name');if(!n)return;let notes=prompt('Notes / quantity / properties','');c.inventory.push({name:n,notes:notes||''});save();sheet()}
+function removeInventory(i){let c=current();c.inventory.splice(i,1);save();sheet()}
+function advanceLevel(){
+ let c=current();if(c.level>=20)return toast('Already level 20');
+ const target=c.level+1,info=levelUpSummary(c,target);
+ const selected=collectLevelChoices(c,info.choices);if(selected===null)return;
+ const unlocked=info.features.length?`\n\n${c.className} features at level ${target}:\n• ${info.features.join('\n• ')}`:'\n\nNo structured class feature unlock was found for this level.';
+ const choiceText=selected.length?'\n\nSelected class options:\n• '+selected.map(x=>`${x.choice}: ${x.option}`).join('\n• '):'\n\nNo additional structured class choices found for this level.';
+ const hpText=`\n\nSuggested HP increase: ${info.gain} (d${info.die} average + CON ${mod(c.abilities.CON||10)}).`;
+ if(!confirm(`Advance ${c.name} (${c.className}) to level ${target}?${unlocked}${choiceText}${hpText}`))return;
+ const addHp=confirm(`Add ${info.gain} HP to maximum and current HP? Choose Cancel to keep HP unchanged.`);
+ const oldCurrentHp=Number(c.currentHp??c.hp)||0;
+ c.level=target;if(addHp){c.hp=(Number(c.hp)||0)+info.gain;c.currentHp=oldCurrentHp+info.gain;}
+ const newFeatures=info.features.filter(x=>!(c.features||[]).includes(x));c.features=[...(c.features||[]),...newFeatures];
+ c.progressionChoices=[...(c.progressionChoices||[]),...selected];
+ c.history.push({level:target,date:new Date().toISOString(),note:`${c.className} level advanced${newFeatures.length?'; features: '+newFeatures.join(', '):''}${selected.length?'; choices: '+selected.map(x=>x.option).join(', '):''}${addHp?`; HP +${info.gain}`:''}`});
+ save();sheet();toast(`${c.className} advanced to level ${target}`)
+}
+function levelDown(){let c=current();if(c.level<=1)return;c.level--;c.history.push({level:c.level,date:new Date().toISOString(),note:'Level reverted'});save();sheet()}
+function campaignName(id){return db.campaigns.find(c=>c.id===id)?.name||''}
+function campaignView(){let root=document.getElementById('campaignBody');root.innerHTML=db.campaigns.length?db.campaigns.map(c=>`<div class="panel"><div class="spread"><div><h3 class="section-title">${esc(c.name)}</h3><div class="muted small">${esc(c.notes||'No notes')}</div></div><button class="danger" onclick="removeCampaign('${c.id}')">Delete</button></div><div class="row">${db.characters.filter(x=>x.campaignId===c.id).map(x=>`<button onclick="openChar('${x.id}')">${esc(x.name)} · Lv ${x.level}</button>`).join('')||'<span class="muted small">No characters linked</span>'}</div></div>`).join(''):'<div class="panel empty">No campaigns yet. Create one to group your party.</div>'}
+function addCampaign(){let n=prompt('Campaign name');if(!n?.trim())return;let notes=prompt('Campaign notes (optional)','')||'';db.campaigns.push({id:uid(),name:n.trim(),notes});save();campaignView()}
+function removeCampaign(id){if(!confirm('Delete this campaign? Characters will remain but become unassigned.'))return;db.campaigns=db.campaigns.filter(c=>c.id!==id);db.characters.forEach(c=>{if(c.campaignId===id)c.campaignId=''});save();campaignView()}
+function catalogue(){let q=document.getElementById('catalogSearch').value.toLowerCase(),t=document.getElementById('catalogType').value;let a=allRecords().filter(r=>(t==='all'||r.type===t)&&(`${r.name} ${r.description||''} ${r.source||''} ${r.book||''} ${JSON.stringify(r.properties||{})}`).toLowerCase().includes(q));document.getElementById('catalogResults').innerHTML=a.length?a.slice(0,150).map(r=>`<div class="listitem"><div><b>${esc(r.name)}</b> <span class="tag">${esc(r.type)}</span><div class="muted small">${esc(r.source||'')} ${r.description?'· '+esc(r.description.slice(0,170)):''}</div></div><div class="actions"><button onclick="viewRecord('${esc(r.id)}')">Details</button><button onclick="attachRecord('${esc(r.id)}')">Add to character</button></div></div>`).join(''):'<div class="empty">No matching records. Import a JSON content pack to populate this library.</div>'}
+document.getElementById('catalogSearch').oninput=catalogue;document.getElementById('catalogType').onchange=catalogue;
+function viewRecord(id){let r=allRecords().find(x=>x.id===id);if(!r)return;let body=r.description||JSON.stringify(r.properties||{},null,2);alert(`${r.name}\\n${r.type} · ${r.source||''}\\n\\n${body.slice(0,5000)}`)}
+function attachRecord(id){let r=allRecords().find(x=>x.id===id),c=current();if(!r)return;if(!c){toast('Open a character first');return}if(r.type==='spell')c.spells.push({name:r.name,level:r.level||r.raw?.level||'Imported',notes:r.description||''});else if(r.type==='item')c.inventory.push({name:r.name,notes:r.description||''});else if(r.type==='feat')c.feats.push(r.name);else if(r.type==='subclass')c.subclass=r.name;else if(r.type==='species')c.species=r.name;else if(r.type==='background')c.background=r.name;else if(r.type==='class')c.className=r.name;else c.features.push(r.name);save();sheet();toast('Added to '+c.name)}
+function importPack(file){let fr=new FileReader();fr.onload=()=>{try{let d=JSON.parse(fr.result),arr=Array.isArray(d)?d:d.records;if(!Array.isArray(arr))throw Error('Expected a records array');let m=new Map(db.records.map(r=>[r.type+'|'+r.name.toLowerCase(),r]));arr.forEach(r=>{if(!r.name||!r.type)return;let x={...r,id:r.id||uid(),type:String(r.type).toLowerCase()};m.set(x.type+'|'+x.name.toLowerCase(),x)});db.records=[...m.values()];save();toast(`${arr.length} records imported`);go('catalogue')}catch(e){alert('Import failed: '+e.message)}};fr.readAsText(file)}
+document.getElementById('importData').onclick=()=>document.getElementById('dataFile').click();document.getElementById('dataFile').onchange=e=>{if(e.target.files[0])importPack(e.target.files[0]);e.target.value=''};
+function status(){document.getElementById('statusList').innerHTML=[['Ruleset','D&D 2024 / SRD 5.2'],['Characters',db.characters.length],['Campaigns',db.campaigns.length],['Repository SRD records',SRD_RECORDS.length],['Custom imported records',db.records.length],['Ability modifiers, proficiency, initiative, AC & spell stats','Automatic from saved choices'],['Saving throws & skill modifiers','Automatic from selected proficiencies'],['Passive Perception','Automatic basic calculation'],['Class & subclass progression','Selected class and subclass feature/choice records are processed separately'],['Background & species grants','Background ASI/origin feat, parsed traits, skills, tools and languages are applied where present in SRD records'],['Spell slots & prepared spell rules','Manual review required'],['Weapon mastery & attack automation','Manual review required'],['Character & campaign storage','Local browser storage'],['SRD reference data','Loaded from GitHub repository']].map(([a,b])=>`<div class="listitem"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}
+function backup(){let blob=new Blob([JSON.stringify({format:'character-vault-2024',version:3,exported:new Date().toISOString(),...db},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='character-vault-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Backup downloaded')}
+function restore(file){let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.characters))throw Error('Invalid backup file');if(!confirm('Restore this backup? It will replace current local data.'))return;db={characters:d.characters,campaigns:d.campaigns||[],records:d.records||[],settings:d.settings||{}};save();toast('Backup restored')}catch(e){alert('Restore failed: '+e.message)}};r.readAsText(file)}
+document.getElementById('backup').onclick=backup;document.getElementById('restore').onclick=()=>document.getElementById('restoreFile').click();document.getElementById('restoreFile').onchange=e=>{if(e.target.files[0])restore(e.target.files[0]);e.target.value=''};
+function wipe(){if(!confirm('This permanently deletes all characters, campaigns and imported content in this browser. Continue?'))return;db={characters:[],campaigns:[],records:[],settings:{}};save();go('dashboard')}
+document.getElementById('editChar').onclick=()=>{let c=current();if(c)editChar(c.id)};document.getElementById('printChar').onclick=()=>window.print();
+fillSelect('fSpecies',SPECIES);fillSelect('fClass',CLASSES);fillSelect('fBackground',BACKGROUNDS);fillSelect('fLevel',Array.from({length:20},(_,i)=>String(i+1)));dashboard();loadRepositoryData();if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
