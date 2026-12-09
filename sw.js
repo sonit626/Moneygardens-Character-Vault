@@ -1,4 +1,4 @@
-const CACHE = 'character-vault-v4';
+const CACHE = 'character-vault-v5';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest'];
 const DATA_FILES = [
   './data/manifest.json', './data/classes.json', './data/species.json',
